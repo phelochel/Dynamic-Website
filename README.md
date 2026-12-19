@@ -1,5 +1,9 @@
 # Dandy's World Toon Archive
 
+This is a website about Dandy's World, a horror game in Roblox. My website acts as a "Toon Archive," detailing stats, abilities, and information about the playable and nonplayable toons in the game.
+
+The Firebase setup and prompt was completed during class with the help of Co-Pilot.
+
 A static, vanilla JavaScript site backed by Firebase Authentication and the Firebase Realtime Database. It can be hosted on GitHub Pages; images are entered as URLs and are not uploaded to Firebase Storage.
 
 ## Firebase setup
