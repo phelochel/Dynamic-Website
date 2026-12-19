@@ -259,11 +259,16 @@ input[type="color"] {
 .toon-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-  gap: 22px;
+  grid-auto-rows: 1px;
+  grid-auto-flow: row dense;
+  column-gap: 22px;
+  row-gap: 0;
+  align-items: start;
   margin-top: 28px;
 }
 
 .toon-card {
+  margin-bottom: 22px;
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 14px;
@@ -392,6 +397,39 @@ input[type="color"] {
   font-size: 0.88rem;
   line-height: 1.55;
   white-space: pre-line;
+}
+
+.toon-card__about--collapsed {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.toon-card__body--collapsed .toon-card__more-info {
+  display: none;
+}
+
+.toon-card__about-toggle {
+  display: block;
+  margin: 16px 0 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent-dark);
+  font-family: "Fredoka", sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-align: left;
+}
+
+.toon-card__about-toggle:hover {
+  text-decoration: underline;
+}
+
+.toon-card__about-toggle:focus-visible {
+  outline: 2px solid var(--accent-dark);
+  outline-offset: 3px;
 }
 
 .toon-card__wiki {
