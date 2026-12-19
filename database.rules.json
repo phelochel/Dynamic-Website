@@ -1,0 +1,11 @@
+{
+  "rules": {
+    ".read": true,
+    "rarities": {
+      ".write": "auth != null && auth.uid === 'mACtpqU0bxMbfe2CHA4XwCCUHx93'"
+    },
+    "toons": {
+      ".write": "auth != null && auth.uid === 'mACtpqU0bxMbfe2CHA4XwCCUHx93'"
+    }
+  }
+}

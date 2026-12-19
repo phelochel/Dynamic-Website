@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Manage the Dandy's World toon archive.">
+    <title>Archive Dashboard | Dandy's World</title>
+    <link rel="stylesheet" href="css/styles.css">
+  </head>
+  <body class="admin-page">
+    <header class="site-header">
+      <a class="brand" href="index.html">
+        <img src="images/dandys-world-logo.png" alt="Dandy's World">
+        <span>Toon Archive</span>
+      </a>
+      <div class="header-actions">
+        <a class="header-link" href="index.html">View public archive</a>
+        <button id="sign-out-button" class="button button-quiet" type="button" hidden>Sign out</button>
+      </div>
+    </header>
+
+    <main id="dashboard" class="page-shell admin-shell" hidden>
+      <section class="admin-heading">
+        <div>
+          <p class="eyebrow">Publisher dashboard</p>
+          <h1>Manage the archive</h1>
+          <p class="muted">Signed in as <span id="publisher-email"></span></p>
+        </div>
+      </section>
+      <p id="admin-status" class="notice" role="status" hidden></p>
+
+      <section class="admin-panel" aria-labelledby="rarities-heading">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Organize the collection</p>
+            <h2 id="rarities-heading">Rarities</h2>
+          </div>
+        </div>
+        <div class="admin-grid">
+          <form id="rarity-form" class="stack-form editor-form">
+            <h3 id="rarity-form-heading">Add a rarity</h3>
+            <input id="rarity-id" type="hidden">
+            <label for="rarity-name">Name</label>
+            <input id="rarity-name" name="name" maxlength="80" required>
+            <label for="rarity-color">Card color</label>
+            <input id="rarity-color" name="color" type="color" value="#f3a6c8" required>
+            <label for="rarity-description">Description</label>
+            <textarea id="rarity-description" name="description" rows="3" maxlength="500"></textarea>
+            <div class="form-actions">
+              <button id="rarity-submit" class="button button-primary" type="submit">Add rarity</button>
+              <button id="rarity-cancel" class="button button-quiet" type="button" hidden>Cancel edit</button>
+            </div>
+          </form>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Rarity</th><th>Description</th><th>Actions</th></tr></thead>
+              <tbody id="rarity-list"><tr><td colspan="3" class="table-empty">Loading rarities...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="admin-panel" aria-labelledby="toons-heading">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Build the archive</p>
+            <h2 id="toons-heading">Toons</h2>
+          </div>
+        </div>
+        <div class="admin-grid">
+          <form id="toon-form" class="stack-form editor-form">
+            <h3 id="toon-form-heading">Add a toon</h3>
+            <input id="toon-id" type="hidden">
+            <label for="toon-name">Name</label>
+            <input id="toon-name" name="name" maxlength="100" required>
+            <label for="toon-image">Image URL</label>
+            <input id="toon-image" name="image" type="url" placeholder="https://..." required>
+            <label for="toon-role">Role</label>
+            <select id="toon-role" name="role" required>
+              <option value="">Select a role</option>
+              <option value="Support">Support</option>
+              <option value="All-Rounder">All-Rounder</option>
+              <option value="Distractor">Distractor</option>
+              <option value="Survivalist">Survivalist</option>
+              <option value="Extractor">Extractor</option>
+              <option value="NPC">NPC</option>
+            </select>
+            <label for="toon-ability-mode">Abilities</label>
+            <select id="toon-ability-mode" name="ability_mode">
+              <option value="active">Active ability only</option>
+              <option value="passive">Passive ability only</option>
+              <option value="both">Active and passive (Main Character only)</option>
+              <option value="none">No abilities (NPC only)</option>
+            </select>
+            <div id="active-ability-field" class="ability-field">
+              <label for="toon-active-ability">Active ability</label>
+              <textarea id="toon-active-ability" name="active_ability" rows="3" maxlength="1000" required></textarea>
+            </div>
+            <div id="passive-ability-field" class="ability-field" hidden>
+              <label for="toon-passive-ability">Passive ability</label>
+              <textarea id="toon-passive-ability" name="passive_ability" rows="3" maxlength="1000"></textarea>
+            </div>
+            <label for="toon-description">Description</label>
+            <textarea id="toon-description" name="description" rows="4" maxlength="2000" required></textarea>
+            <label for="toon-wiki-url">Wiki URL</label>
+            <input id="toon-wiki-url" name="wiki_url" type="url" placeholder="https://..." required>
+            <label for="toon-rarity">Rarity</label>
+            <select id="toon-rarity" name="rarity_id" required>
+              <option value="">Select a rarity</option>
+            </select>
+            <div class="form-actions">
+              <button id="toon-submit" class="button button-primary" type="submit">Add toon</button>
+              <button id="toon-cancel" class="button button-quiet" type="button" hidden>Cancel edit</button>
+            </div>
+          </form>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Toon</th><th>Role</th><th>Rarity</th><th>Actions</th></tr></thead>
+              <tbody id="toon-list"><tr><td colspan="4" class="table-empty">Loading toons...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+    <p id="auth-loading" class="notice auth-loading">Checking publisher sign-in...</p>
+    <script type="module" src="js/admin.js"></script>
+  </body>
+</html>

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Browse the Dandy's World toon collection.">
+  <title>Dandy's World Toons</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <img src="images/dandys-world-logo.png" alt="Dandy's World">
+      <span>Toon Archive</span>
+    </a>
+    <a class="header-link" href="login.html">Publisher login</a>
+  </header>
+
+  <main class="page-shell">
+    <section class="hero">
+      <p class="eyebrow">Meet the characters</p>
+      <h1>The Toon Archive</h1>
+      <p class="hero-copy">Discover the colourful cast of characters from Dandy's World, a multiplayer survival horror
+        game on Roblox. Explore each Toon's abilities, stats, rarities, and other details to learn what makes them
+        unique.</p>
+      <a class="hero-link" href="https://www.roblox.com/games/16116270224/Dandys-World" target="_blank"
+        rel="noopener noreferrer">Play Dandy's World ↗</a>
+    </section>
+
+    <section class="catalog" aria-labelledby="catalog-heading">
+      <div class="catalog-toolbar">
+        <div>
+          <p class="eyebrow">The collection</p>
+          <h2 id="catalog-heading">All toons</h2>
+        </div>
+        <div class="catalog-controls">
+          <label class="sr-only" for="toon-search">Search toons</label>
+          <input id="toon-search" type="search" placeholder="Search toons..." autocomplete="off">
+          <label class="sr-only" for="rarity-filter">Filter by rarity</label>
+          <select id="rarity-filter">
+            <option value="">All rarities</option>
+          </select>
+          <label class="sr-only" for="toon-sort">Sort toons</label>
+          <select id="toon-sort">
+            <option value="name-asc">Name (A-Z)</option>
+            <option value="name-desc">Name (Z-A)</option>
+            <option value="rarity-asc">Rarity (A-Z)</option>
+            <option value="rarity-desc">Rarity (Z-A)</option>
+          </select>
+        </div>
+      </div>
+      <p id="catalog-status" class="notice" role="status">Loading toons...</p>
+      <div id="toon-grid" class="toon-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Dandy's World Toon Archive</span>
+    <span>Copyright © 2026, Pheloche Lam</span>
+  </footer>
+  <script type="module" src="js/public.js"></script>
+</body>
+
+</html>
